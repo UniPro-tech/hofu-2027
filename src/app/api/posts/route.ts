@@ -38,7 +38,17 @@ export async function POST(req: Request) {
     const post = await PostModel.create(content, title);
     const saved = await post.save();
 
-    return NextResponse.json(saved, { status: 201 });
+    return NextResponse.json(
+      {
+        id: saved.id,
+        title: saved.title,
+        content: saved.content,
+        author_name: saved.author_name,
+        createdAt: saved.createdAt,
+        updatedAt: saved.updatedAt,
+      },
+      { status: 201 },
+    );
   } catch (err) {
     const message = (err as Error).message || String(err) || "unknown error";
     return NextResponse.json({ error: message }, { status: 500 });

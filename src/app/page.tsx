@@ -37,7 +37,7 @@ export default async function Home() {
       <header className="sticky top-0 z-50 flex items-center justify-between px-6 py-4 bg-white/90 dark:bg-stone-900/90 backdrop-blur-sm shadow-sm border-b border-stone-200 dark:border-stone-800">
         <div className="flex items-center gap-3">
           <div className="text-2xl font-bold text-stone-800 dark:text-stone-100">
-            2026年の抱負
+            2027年の抱負
           </div>
         </div>
 
@@ -56,7 +56,7 @@ export default async function Home() {
               新年あけましておめでとうございます
             </h1>
             <p className="text-lg text-stone-600 dark:text-stone-400 leading-relaxed">
-              2026年の抱負を、言葉にして残しましょう。
+              2027年の抱負を、言葉にして残しましょう。
             </p>
           </div>
           <PostResolutionButton sessionExists={!!session} />
@@ -102,7 +102,7 @@ export default async function Home() {
 
       {/* Footer */}
       <footer className="text-center py-8 text-xs text-stone-400 dark:text-stone-600 border-t border-stone-200 dark:border-stone-800 mt-16 font-sans">
-        <div className="mb-2">Copyright &copy; 2026 Uniproject</div>
+        <div className="mb-2">Copyright &copy; 2027 Uniproject</div>
       </footer>
     </div>
   );

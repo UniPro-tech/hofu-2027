@@ -40,7 +40,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6
         with:
-          images: registry.uniproject.jp/official/hofu-2026
+          images: registry.uniproject.jp/official/hofu-2027
           tags: |
             type=raw,value=latest
             type=semver,pattern={{version}}
@@ -63,8 +63,8 @@ jobs:
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
-          cache-from: type=registry,ref=registry.uniproject.jp/official/hofu-2026:buildcache
-          cache-to: type=registry,ref=registry.uniproject.jp/official/hofu-2026:buildcache,mode=max
+          cache-from: type=registry,ref=registry.uniproject.jp/official/hofu-2027:buildcache
+          cache-to: type=registry,ref=registry.uniproject.jp/official/hofu-2027:buildcache,mode=max
 
       - name: Sign Docker images with GitHub OIDC (cosign keyless)
         env:

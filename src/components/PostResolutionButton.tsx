@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
 
@@ -8,11 +9,15 @@ type Props = {
 };
 
 export default function PostResolutionButton({ sessionExists }: Props) {
+  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const titleRef = useRef<HTMLInputElement | null>(null);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
+  const formGenerationRef = useRef(0);
 
   useEffect(() => {
     if (isOpen) titleRef.current?.focus();
@@ -20,6 +25,7 @@ export default function PostResolutionButton({ sessionExists }: Props) {
 
   const handleClick = async () => {
     if (sessionExists) {
+      formGenerationRef.current += 1;
       setIsOpen(true);
     } else {
       await signIn("unique");
@@ -27,24 +33,43 @@ export default function PostResolutionButton({ sessionExists }: Props) {
   };
 
   const close = () => {
+    formGenerationRef.current += 1;
     setIsOpen(false);
     setContent("");
     setTitle("");
+    setError("");
   };
 
-  const handleSubmit = (e?: React.FormEvent) => {
-    e?.preventDefault();
-    // For now, navigate to the new resolution page. You can pass content via query or
-    // handle submission here. We'll navigate to the page expected.
-    fetch("/api/posts", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      credentials: "include",
-      body: JSON.stringify({ title, content }),
-    });
-    setIsOpen(false);
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isSubmitting) return;
+
+    const formGeneration = formGenerationRef.current;
+    setIsSubmitting(true);
+    setError("");
+    try {
+      const response = await fetch("/api/posts", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        credentials: "include",
+        body: JSON.stringify({ title, content }),
+      });
+      if (!response.ok) {
+        throw new Error(`Failed to post: ${response.status}`);
+      }
+      if (formGeneration === formGenerationRef.current) {
+        close();
+      }
+      router.refresh();
+    } catch {
+      if (formGeneration === formGenerationRef.current) {
+        setError("投稿に失敗しました。もう一度お試しください。");
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -96,8 +121,19 @@ export default function PostResolutionButton({ sessionExists }: Props) {
                 onChange={(e) => setContent(e.target.value)}
                 className="w-full min-h-30 p-3 border rounded-md resize-none bg-white text-slate-900 placeholder-slate-500 border-slate-300 dark:bg-slate-800 dark:text-slate-100 dark:placeholder-slate-400 dark:border-slate-700"
                 placeholder="あなたの抱負を入力してください"
+                required
+                maxLength={5000}
               />
             </label>
+
+            {error && (
+              <p
+                className="mt-3 text-sm text-red-600 dark:text-red-400"
+                role="alert"
+              >
+                {error}
+              </p>
+            )}
 
             <div className="mt-4 flex justify-end gap-3">
               <button
@@ -109,9 +145,10 @@ export default function PostResolutionButton({ sessionExists }: Props) {
               </button>
               <button
                 type="submit"
-                className="px-4 py-2 rounded-md bg-red-700 hover:bg-red-800 text-white dark:bg-red-600 dark:hover:bg-red-700"
+                disabled={isSubmitting}
+                className="px-4 py-2 rounded-md bg-red-700 hover:bg-red-800 disabled:opacity-50 disabled:cursor-not-allowed text-white dark:bg-red-600 dark:hover:bg-red-700"
               >
-                投稿へ進む
+                {isSubmitting ? "投稿中..." : "投稿へ進む"}
               </button>
             </div>
           </form>
