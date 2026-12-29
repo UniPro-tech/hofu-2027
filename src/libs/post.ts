@@ -18,7 +18,9 @@ export class Post {
     author_email: string,
     createdAt?: Date,
     updatedAt?: Date,
+    id?: number,
   ) {
+    this.id = id;
     this.content = content;
     this.title = title;
     this.createdAt = createdAt;
@@ -27,8 +29,8 @@ export class Post {
     this.author_email = author_email;
   }
 
-  public async save(): Promise<void> {
-    await prisma.post.create({
+  public async save(): Promise<Post> {
+    const saved = await prisma.post.create({
       data: {
         id: this.id,
         content: this.content,
@@ -39,7 +41,10 @@ export class Post {
         updatedAt: this.updatedAt,
       },
     });
-    return;
+    this.id = saved.id;
+    this.createdAt = saved.createdAt;
+    this.updatedAt = saved.updatedAt;
+    return this;
   }
 
   public static async create(
@@ -83,6 +88,7 @@ export class Post {
             item.author_email,
             item.createdAt,
             item.updatedAt,
+            item.id,
           ),
       ),
     );
@@ -104,6 +110,7 @@ export class Post {
             item.author_email,
             item.createdAt,
             item.updatedAt,
+            item.id,
           ),
       ),
     );
@@ -126,6 +133,7 @@ export class Post {
         post.author_email,
         post.createdAt,
         post.updatedAt,
+        post.id,
       ),
     );
   }
