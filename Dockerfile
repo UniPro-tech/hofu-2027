@@ -35,7 +35,7 @@ COPY . .
 ENV DATABASE_URL="postgresql://dummy:dummy@localhost:5432/dummy"
 
 # Generate Prisma client
-RUN bun x prisma@7 generate
+RUN bun x prisma generate
 
 ENV NODE_ENV=production
 
@@ -95,4 +95,4 @@ USER 1000
 EXPOSE 3000
 
 # Start Next.js standalone server with Bun
-CMD ["sh", "-c", "bun x prisma@7 db push && bun server.js"]
+CMD ["sh", "-c", "bun x prisma db push && bun server.js"]
