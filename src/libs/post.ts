@@ -1,5 +1,4 @@
-import type { Session } from "next-auth";
-import { auth } from "@/auth";
+import { getSession, type Session } from "@/auth";
 import { prisma } from "./prisma";
 
 export class Post {
@@ -50,11 +49,11 @@ export class Post {
   public static async create(
     content: string,
     title: string,
-    session?: Session,
+    session?: Session | null,
   ): Promise<Post> {
     let sessionTmp: Session | null | undefined = session;
     if (!session) {
-      sessionTmp = await auth();
+      sessionTmp = await getSession();
     }
     if (
       !sessionTmp ||

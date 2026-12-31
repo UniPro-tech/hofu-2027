@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { auth } from "@/auth";
+import { getSession } from "@/auth";
 import PostResolutionButton from "@/components/PostResolutionButton";
 import { Post } from "@/libs/post";
 
@@ -29,7 +29,7 @@ function Logo() {
 }
 
 export default async function Home() {
-  const session = await auth();
+  const session = await getSession();
   const allPosts = await Post.findAll();
   return (
     <div className="flex flex-col min-h-screen bg-stone-50 dark:bg-stone-900 text-stone-800 dark:text-stone-100 font-fude">
