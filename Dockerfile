@@ -85,7 +85,7 @@ COPY --from=builder --chown=bun:bun /app/.next/static ./.next/static
 # Copy the Prisma schema to migrate
 COPY --from=builder --chown=bun:bun /app/prisma ./prisma
 COPY --from=builder --chown=bun:bun /app/prisma.config.ts ./prisma.config.ts
-RUN bun add prisma
+RUN bun add prisma@7
 RUN chmod -R 777 /app/node_modules
 
 # Switch to non-root user for security best practices
