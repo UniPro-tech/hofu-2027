@@ -1,16 +1,56 @@
-import NextAuth from "next-auth";
+import { betterAuth } from "better-auth";
+import { prismaAdapter } from "better-auth/adapters/prisma";
+import { genericOAuth } from "better-auth/plugins";
+import { headers } from "next/headers";
+import { prisma } from "@/libs/prisma";
 
-export const { handlers, auth } = NextAuth({
-  providers: [
-    {
-      id: "unique", // signIn("my-provider") and will be part of the callback URL
-      name: "UniQUE", // optional, used on the default login page as the button text.
-      type: "oidc", // or "oauth" for OAuth 2 providers
-      issuer: "https://auth.uniproject.jp", // to infer the .well-known/openid-configuration URL
-      clientId: process.env.AUTH_CLIENT_ID, // from the provider's dashboard
-      clientSecret: process.env.AUTH_CLIENT_SECRET, // from the provider's dashboard
-      idToken: true, // whether to request an ID token
-      checks: ["pkce"], // see https://authjs.dev/guides/providers/oidc#checks
+export const auth = betterAuth({
+  appName: "hofu",
+  baseURL: process.env.BETTER_AUTH_URL,
+  secret: process.env.BETTER_AUTH_SECRET,
+  database: prismaAdapter(prisma, {
+    provider: "postgresql",
+  }),
+  account: {
+    encryptOAuthTokens: true,
+  },
+  advanced: {
+    ipAddress: {
+      ipAddressHeaders: ["cf-connecting-ip"],
     },
+  },
+  plugins: [
+    genericOAuth({
+      config: [
+        {
+          providerId: "unique",
+          name: "UniQUE",
+          clientId: process.env.UNIQUE_CLIENT_ID ?? "",
+          clientSecret: process.env.UNIQUE_CLIENT_SECRET,
+          discoveryUrl:
+            "https://auth.uniproject.jp/.well-known/openid-configuration",
+          requireIdTokenVerification: true,
+          pkce: true,
+          scopes: ["openid", "profile", "email"],
+          overrideUserInfo: true,
+          mapProfileToUser: (profile) => ({
+            name:
+              profile.name || String(profile.preferred_username ?? profile.sub),
+            emailVerified:
+              typeof profile.email_verified === "boolean"
+                ? profile.email_verified
+                : undefined,
+          }),
+        },
+      ],
+    }),
   ],
 });
+
+export async function getSession() {
+  return auth.api.getSession({
+    headers: await headers(),
+  });
+}
+
+export type Session = typeof auth.$Infer.Session;

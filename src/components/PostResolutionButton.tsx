@@ -1,8 +1,8 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { signIn } from "next-auth/react";
 import { useEffect, useRef, useState } from "react";
+import { authClient } from "@/auth-client";
 
 type Props = {
   sessionExists: boolean;
@@ -28,7 +28,10 @@ export default function PostResolutionButton({ sessionExists }: Props) {
       formGenerationRef.current += 1;
       setIsOpen(true);
     } else {
-      await signIn("unique");
+      await authClient.signIn.social({
+        provider: "unique",
+        callbackURL: "/",
+      });
     }
   };
 
