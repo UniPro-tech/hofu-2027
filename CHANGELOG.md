@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.2](https://github.com/UniPro-tech/hofu-2027/compare/v1.1.1...v1.1.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* version miss ([e49f4ca](https://github.com/UniPro-tech/hofu-2027/commit/e49f4cabf17e96161fb61c5e7b9e2c08ce19f058))
+
 ## [1.1.1](https://github.com/UniPro-tech/hofu-2027/compare/v1.1.0...v1.1.1) (2026-12-31)
 
 
