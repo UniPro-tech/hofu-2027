@@ -7,7 +7,7 @@ import { prisma } from "@/libs/prisma";
 export const auth = betterAuth({
   appName: "hofu",
   baseURL: process.env.BETTER_AUTH_URL,
-  secret: process.env.BETTER_AUTH_SECRET ?? process.env.AUTH_SECRET,
+  secret: process.env.BETTER_AUTH_SECRET,
   database: prismaAdapter(prisma, {
     provider: "postgresql",
   }),
@@ -20,10 +20,8 @@ export const auth = betterAuth({
         {
           providerId: "unique",
           name: "UniQUE",
-          clientId:
-            process.env.UNIQUE_CLIENT_ID ?? process.env.AUTH_CLIENT_ID ?? "",
-          clientSecret:
-            process.env.UNIQUE_CLIENT_SECRET ?? process.env.AUTH_CLIENT_SECRET,
+          clientId: process.env.UNIQUE_CLIENT_ID ?? "",
+          clientSecret: process.env.UNIQUE_CLIENT_SECRET,
           discoveryUrl:
             "https://auth.uniproject.jp/.well-known/openid-configuration",
           requireIdTokenVerification: true,

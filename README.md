@@ -14,6 +14,4 @@ UniQUE（OIDC）ログインには Better Auth を使用します。
 - `UNIQUE_CLIENT_ID`
 - `UNIQUE_CLIENT_SECRET`
 
-移行期間中は、従来の `AUTH_SECRET`、`AUTH_CLIENT_ID`、`AUTH_CLIENT_SECRET` もフォールバックとして使用できます。
-
 UniQUE 側には、リダイレクトURIとして `${BETTER_AUTH_URL}/api/auth/callback/unique` を登録してください。
