@@ -14,6 +14,11 @@ export const auth = betterAuth({
   account: {
     encryptOAuthTokens: true,
   },
+  advanced: {
+    ipAddress: {
+      ipAddressHeaders: ["cf-connecting-ip"],
+    },
+  },
   plugins: [
     genericOAuth({
       config: [
