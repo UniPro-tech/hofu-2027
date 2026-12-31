@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.1](https://github.com/UniPro-tech/hofu-2027/compare/v1.1.0...v1.1.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* Update Prisma commands in Dockerfile for version 7 ([a8238a5](https://github.com/UniPro-tech/hofu-2027/commit/a8238a590ab3c0229e8e707d406af96cc46e8a10))
+
 ## [1.1.0](https://github.com/UniPro-tech/hofu-2027/compare/v1.0.2...v1.1.0) (2026-12-31)
 
 
