@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/UniPro-tech/hofu-2027/compare/v1.1.2...v1.2.0) (2026-12-31)
+
+
+### Features
+
+* add Verification model with CRUD operations and aggregation support ([4c4a9e2](https://github.com/UniPro-tech/hofu-2027/commit/4c4a9e27c016d03e5ef3a378cd9494878a8bfa71))
+
 ## [1.1.2](https://github.com/UniPro-tech/hofu-2027/compare/v1.1.1...v1.1.2) (2026-12-31)
 
 
