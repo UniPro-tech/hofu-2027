@@ -55,12 +55,7 @@ export class Post {
     if (!session) {
       sessionTmp = await getSession();
     }
-    if (
-      !sessionTmp ||
-      !sessionTmp.user ||
-      !sessionTmp.user.email ||
-      !sessionTmp.user.name
-    ) {
+    if (!sessionTmp?.user?.email || !sessionTmp.user.name) {
       throw new Error("User not authenticated");
     }
     return new Post(
